@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Seif's Taskboard</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>📋 Seif's Taskboard</h1>
+      <label class="theme-toggle">
+        <input type="checkbox" id="themeToggle" />
+        <span class="slider"></span>
+        <span class="theme-label">Dark Mode</span>
+      </label>
+    </header>
+
+    <section class="summary-section">
+      <div class="summary-card">
+        <span class="summary-number" id="totalActive">0</span>
+        <span class="summary-label">Active</span>
+      </div>
+      <div class="summary-card">
+        <span class="summary-number" id="totalCompleted">0</span>
+        <span class="summary-label">Completed</span>
+      </div>
+    </section>
+
+    <section class="task-form-section">
+      <h2>Add New Task</h2>
+      <form id="taskForm">
+        <div class="form-row">
+          <input type="text" id="taskTitle" placeholder="Task title" required />
+          <select id="taskCategory">
+            <option value="Development">Development</option>
+            <option value="Design">Design</option>
+            <option value="Marketing">Marketing</option>
+            <option value="Research">Research</option>
+            <option value="Other">Other</option>
+          </select>
+          <select id="taskPriority">
+            <option value="Low">Low</option>
+            <option value="Medium" selected>Medium</option>
+            <option value="High">High</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <textarea
+            id="taskDescription"
+            placeholder="Task description (optional)"
+            rows="2"
+          ></textarea>
+        </div>
+        <button type="submit" class="btn-add">Add Task</button>
+      </form>
+    </section>
+
+    <section class="controls-section">
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="🔍 Search tasks by title..."
+      />
+      <select id="filterCategory">
+        <option value="All">All Categories</option>
+        <option value="Development">Development</option>
+        <option value="Design">Design</option>
+        <option value="Marketing">Marketing</option>
+        <option value="Research">Research</option>
+        <option value="Other">Other</option>
+      </select>
+    </section>
+
+    <main class="board">
+      <div class="column" data-status="To Do">
+        <h2 class="column-title">
+          To Do <span class="count" id="countTodo">0</span>
+        </h2>
+        <div class="task-list" id="todoList" data-status="To Do"></div>
+      </div>
+
+      <div class="column" data-status="In Progress">
+        <h2 class="column-title">
+          In Progress <span class="count" id="countProgress">0</span>
+        </h2>
+        <div
+          class="task-list"
+          id="progressList"
+          data-status="In Progress"
+        ></div>
+      </div>
+
+      <div class="column" data-status="Completed">
+        <h2 class="column-title">
+          Completed <span class="count" id="countDone">0</span>
+        </h2>
+        <div class="task-list" id="doneList" data-status="Completed"></div>
+      </div>
+    </main>
+
+    <template id="taskCardTemplate">
+      <div class="task-card" draggable="true">
+        <div class="task-priority-bar"></div>
+        <div class="task-content">
+          <div class="task-top">
+            <h3 class="task-title"></h3>
+            <button class="btn-delete" title="Delete task">✕</button>
+          </div>
+          <p class="task-description"></p>
+          <div class="task-meta">
+            <span class="task-category"></span>
+            <span class="task-priority-tag"></span>
+          </div>
+          <div class="task-actions">
+            <select class="status-select">
+              <option value="To Do">To Do</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
